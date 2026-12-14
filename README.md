@@ -49,18 +49,22 @@
 
 ## 🚀 Featured Projects
 
-### 📈 Real-time Event-Driven Stock Trading Decision Agent
+### 🛒 Real-Time Event-Driven E-Commerce Review Analysis Agent
 
-[![Repository](https://img.shields.io/badge/GitHub-Repository-black?style=flat-square&logo=github)](https://github.com/FAU-wyl/flink-stock-analysis-agent)
+[![Repository](https://img.shields.io/badge/GitHub-Repository-black?style=flat-square&logo=github)](https://github.com/FAU-wyl/flink-reviews-analysis-agent)
 
-An autonomous real-time analysis and decision-making agent built with the Flink Agents framework.
+A real-time e-commerce review classification and sentiment analysis agent built with **Apache Flink Agents (0.3+)** and **MySQL Binlog**.
 
-- Designed a two-stage workflow: technical analysis → trading decision
-- Implemented RSI, MACD, position query and simulated trading tools
-- Added perception memory for cross-action state passing
-- Added short-term memory for persistent position state across ticks
-- Supports remote model APIs and local Ollama deployment
-- Integrated Tool Calling, Skills and multi-agent collaboration
+- Subscribes to MySQL 8.0 binlog (`ROW` / `FULL` metadata) with commit-ordered delivery and atomic local transaction checkpoints
+- Dynamically enriches reviews via MySQL dimension tables (`products` for product context and `category_labels` for active topic taxonomy)
+- Designed a two-stage routing workflow: Fast screening → conditional Deep review for low-confidence, sarcastic, multi-aspect, or high-risk reviews
+- Integrated Flink Agents local Skills (`comment-sarcasm`, `comment-aspects`, `comment-complaint-risk`) dynamically loaded via `load_skill`
+- Implemented sensory memory for cross-action orchestration and user/SKU short-term memory for recent review context across events
+- Runs locally with Ollama models and pure config-file management, syncing final labels back to MySQL via primary-key upsert/delete
+
+**Tech:** Python · Apache Flink Agents · MySQL Binlog · Ollama · Docker
+
+---
 
 ### 🎮 Batch Grant Entitlements — Electronic Arts
 
